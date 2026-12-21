@@ -1,0 +1,85 @@
+{
+  "labels": {
+    "Graduate": {
+      "terms": [
+        "grad",
+        "grads",
+        "graduat*"
+      ],
+      "never": []
+    },
+    "Junior": {
+      "terms": [
+        "junior",
+        "juniors",
+        "jr",
+        "jnr"
+      ],
+      "never": []
+    },
+    "Internship": {
+      "terms": [
+        "intern",
+        "interns",
+        "internship*"
+      ],
+      "never": []
+    },
+    "Placement": {
+      "terms": [
+        "placement*",
+        "year in industry"
+      ],
+      "never": []
+    },
+    "Trainee": {
+      "terms": [
+        "trainee*"
+      ],
+      "never": []
+    },
+    "Apprentice": {
+      "terms": [
+        "apprentic*"
+      ],
+      "never": []
+    },
+    "Early careers": {
+      "terms": [
+        "entry level",
+        "early career*",
+        "early talent",
+        "school leaver*",
+        "undergrad*"
+      ],
+      "never": []
+    },
+    "Spring / summer / insight": {
+      "terms": [
+        "spring week",
+        "summer analyst",
+        "summer intern*",
+        "insight week",
+        "insight programme"
+      ],
+      "never": []
+    },
+    "Experienced": {
+      "kind": "exclude",
+      "terms": [
+        "senior",
+        "snr",
+        "sr",
+        "principal",
+        "vice president",
+        "vp",
+        "chief",
+        "mid-level",
+        "head of",
+        "director",
+        "experienced"
+      ],
+      "never": []
+    }
+  }
+}

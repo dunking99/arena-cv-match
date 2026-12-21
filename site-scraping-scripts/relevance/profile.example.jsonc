@@ -1,0 +1,121 @@
+// Example profile with every option explained.  Copy it, edit it, then run:
+//     venv-mac/bin/python site-scraping-scripts/relevance/score.py --profile my_profile.jsonc --out my_scores.sqlite
+// Lines that START with // are comments (score.py skips them).  Keys starting with _ are also ignored.
+// This example is for an imaginary marketing / communications graduate, to show that nothing is tied to Alex.
+//
+// TERM RULES (everywhere below, same as level_rules.json):
+//   whole words only ("intern" does not match "internal")
+//   a * at the end = any ending ("market*" = market, marketing, markets)
+//   a space in a phrase also matches a hyphen ("entry level" = "entry-level")
+{
+  "name": "Example: marketing graduate",
+
+  // FIELDS = what the job is about.  Each field is scored separately; the best one counts.
+  "fields": {
+    "Marketing & comms": {
+      // multiplies every points value of this field (use 0.5 for a "nice to have" field)
+      "weight": 1.0,
+      // one of these in the TITLE is enough to call it a job in this field
+      "title_strong": ["marketing", "communications", "comms", "brand", "content", "social media", "pr", "public relations", "copywrit*"],
+      // these in the title give a few points but are never enough on their own
+      "title_weak": ["digital", "campaign*", "creative", "media"],
+      // words in the ADVERT; points rise with the number of DIFFERENT ones found
+      "description_terms": ["marketing", "brand*", "campaign*", "content", "social media", "seo", "copywriting", "press release*", "media relations", "audience*", "engagement"],
+      // advert words that describe the EMPLOYER rather than the job: they add points but are not evidence
+      "description_context_terms": ["media"],
+      // phrases removed before matching (stops "marketing preferences" in a privacy notice counting)
+      "ignore_phrases": ["marketing preferences", "marketing emails", "marketing communications from us"]
+    }
+  },
+  "field_rules": {
+    "title_strong_points": 30,
+    "title_weak_points": 10,
+    // number of DIFFERENT advert terms -> points (the highest step reached counts)
+    "description_points": {"2": 6, "3": 10, "5": 15},
+    // the job counts as "in your field" only with a strong title word OR this many different advert words
+    "evidence_min_description_terms": 3,
+    "max_points": 45,
+    // jobs with no field evidence can score at most this
+    "no_field_cap": 40
+  },
+
+  "level": {
+    // early-career and senior title words come from this file (path relative to this profile)
+    "labels_file": "../level_rules.json",
+    // extra labels written here, same shape as level_rules.json
+    "labels": {"Experienced (extra)": {"terms": ["avp", "svp", "associate director", "managing director"], "never": []}},
+    // label -> points when one of its words is in the TITLE (best one counts)
+    "wanted_labels": {"Graduate": 35, "Junior": 30, "Internship": 30, "Trainee": 30, "Early careers": 30, "Placement": 25},
+    // a title with one of these labels' words and NO wanted-label word goes to band "No"
+    "senior_labels": ["Experienced", "Experienced (extra)"],
+    // a title with BOTH (e.g. "Senior Graduate ...") loses this many points instead
+    "senior_with_early_points": -25,
+    // the title is not checked for senior words after these ("Assistant to the Director")
+    "senior_ignore_after": ["assistant to", "pa to"],
+    // softer seniority words (only when there is no wanted-label word)
+    "soft_senior_terms": {"manager": -20, "head": -20, "lead": -15},
+    // junior-sounding words (only when there is no wanted-label word and no senior word)
+    "junior_hint_terms": {"assistant": 15, "coordinator": 8, "executive": 5},
+    // early-career phrases in the ADVERT (only used when the title has no wanted-label word)
+    "description_terms": ["graduate scheme*", "graduate programme*", "recent graduate*", "entry level", "final year"],
+    "description_points": {"1": 6, "2": 10},
+    // advert says "no experience necessary" / "full training provided"
+    "no_experience_points": 8,
+    // years of experience you have; numbers are only read next to the word "experience"
+    "max_years": 2,
+    "years_within_points": 5,
+    "years_over_small_points": -20,
+    // asks for max_years + 3 or more
+    "years_over_big_points": -40,
+    // sites that only list graduate jobs: points when the title has no level word
+    "graduate_sites": ["targetjobs", "brightnetwork", "milkround", "prospects", "unihub", "gradcracker"],
+    "graduate_site_points": 10,
+    // eFinancialCareers' own seniority tags
+    "source_tag_points": {"entry": 15, "mid": -10, "senior": -30},
+    "max_points": 40
+  },
+
+  "places": {
+    // only "UK" is supported (uk_filter.py's rules: UK / Not UK / Unclear from the location text)
+    "countries": ["UK"],
+    "in_country_points": 5,
+    "unclear_points": -3,
+    // place word in the location -> extra points
+    "preferred": {"manchester": 5, "leeds": 3},
+    // place words that put a job in "No"
+    "excluded": [],
+    "remote_terms": ["remote", "home based"],
+    "remote_points": 2
+  },
+
+  "avoid": {
+    // title words for jobs you do not want -> points
+    "title_terms": {"chef*": -40, "driver*": -40, "nurse*": -40, "engineer": -15, "sales executive*": -10},
+    // when the title also has a strong field word the penalty is multiplied by this ...
+    "field_title_factor": 0.5,
+    // ... except for these words (in these jobs the field word only says what they recruit or teach)
+    "always_full": ["recruiter*", "teacher*"],
+    // advert words -> points ("job guarantee" = paid training-course adverts)
+    "description_terms": {"job guarantee": -40, "cscs": -10},
+    "max_penalty": -50
+  },
+
+  // optional: list terms here and a job with none of them (title or advert) is capped
+  "must_have": {"terms": [], "cap": 40},
+
+  // company sector from jobs_unique_sectors.csv (a rough label for the company, not the job)
+  "sectors": {
+    "liked": {"Media & Arts": 6, "Tech": 3},
+    "disliked": {"Food & Hospitality": -8, "Cleaning": -8}
+  },
+
+  // optional: paste CV / "about me" text; rarer words shared with the advert add up to max_points
+  "cv": {"text": "BA English and Media. Ran the student newspaper's Instagram and wrote press releases for the drama society. Canva, Google Analytics, copywriting.", "max_points": 10},
+
+  // score thresholds for the bands (below Weak = No)
+  "bands": {"Strong": 70, "Possible": 50, "Weak": 30},
+  // cleaned advert length (characters) for high / medium confidence; shorter = low (title only)
+  "confidence": {"high": 1500, "medium": 300},
+  // hard filters (wrong country, clearly senior) cap the score at this
+  "hard_no_score_cap": 20
+}

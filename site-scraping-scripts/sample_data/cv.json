@@ -1,0 +1,179 @@
+{
+ "header": {
+  "name": "Alex Taylor",
+  "location": "London, UK",
+  "phone": "+07700 900123",
+  "email": "alex.taylor@example.com",
+  "linkedin": "linkedin.com/in/alex-taylor-example"
+ },
+ "summaries": {
+  "tech_ai_policy": "First Class Politics with Economics graduate (University of Bath) focused on technology policy, AI governance and security. Research Assistant at IFRI on EU–UK divergence in AI regulation, with a 12-page comparative brief on the EU AI Act and the UK framework. Combines qualitative policy research with Python and LLM-based analysis of 50,000+ Hansard speeches. Bilingual English and French.",
+  "public_policy_government": "First Class Politics with Economics graduate (University of Bath) with policy research experience at IFRI in Paris, assessing 10 EU–UK law-enforcement and data-sharing initiatives. Dissertation (74/100) on facial recognition technology and democratic legitimacy in the UK. Published fiscal analysis of the UK's 3%-of-GDP defence target in the Bath Journal of Social Sciences. Bilingual English and French.",
+  "economics_finance_data": "First Class Politics with Economics graduate (University of Bath; modules include Quantitative Methods and International Political Economy). Modelled the fiscal cost of raising UK defence spending from 2.5% to 3% of GDP in Excel, estimating about £15bn a year against £9.9bn of Spring Statement headroom. Builds Python tools that collect and analyse large text datasets through public APIs. A*A*A at A Level including Economics. Bilingual English and French.",
+  "research_analysis": "First Class Politics with Economics graduate (University of Bath) with research roles at IFRI and Astaara Group. Builds evidence bases from primary sources: a 40+ source Excel database of EU and UK AI definitions, benchmarking of 20+ maritime operators against IMO guidelines, and a Python analysis of 50,000+ Hansard speeches. Writes concise briefs for specialist and non-specialist readers. Bilingual English and French.",
+  "security_risk": "First Class Politics with Economics graduate (University of Bath) focused on security and risk. Marine Cyber Risk Advisory Intern at Astaara Group, assessing threats such as GPS spoofing, ransomware and supply-chain compromise and building a sector threat matrix adopted by the advisory team. At IFRI, assessed how AI regulatory divergence affects EU–UK security cooperation. Studied Transatlantic Security. Bilingual English and French."
+ },
+ "sections": [
+  {
+   "title": "Education",
+   "reorder": false,
+   "items": [
+    {
+     "org": "University of Bath",
+     "role": "BSc (Hons) Politics with Economics, First Class Honours",
+     "place": "Bath, UK",
+     "dates": "Sep 2023 – Jul 2026",
+     "bullets": [
+      [
+       "Dissertation (74/100): facial recognition technology and democratic legitimacy in UK policing, analysing court judgments, parliamentary reports and Home Office papers (2017–2026).",
+       "Dissertation (74/100): “The Automation of the Gaze: Facial Recognition Technology and the Paradox of Liberal-Democratic Legitimacy in the UK”"
+      ],
+      [
+       "Key modules: Quantitative Methods, International Political Economy, Transatlantic Security, Digital Politics.",
+       "Selected modules: Quantitative Methods, International Political Economy, Transatlantic Security, Digital Politics"
+      ]
+     ]
+    },
+    {
+     "org": "Sciences Po",
+     "role": "Summer School: Contemporary Challenges to Democracy",
+     "place": "Paris, France",
+     "dates": "Jul 2024",
+     "bullets": []
+    },
+    {
+     "org": "Lycée Français Charles de Gaulle",
+     "role": "A Levels and GCSEs",
+     "place": "London, UK",
+     "dates": "Sep 2018 – Jul 2022",
+     "bullets": [
+      [
+       "A Levels: A*A*A (Economics, French, History); 9 GCSEs (grades 9–6) including Maths and English."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Experience",
+   "reorder": false,
+   "items": [
+    {
+     "org": "Institut Français des Relations Internationales (IFRI)",
+     "role": "Research Assistant",
+     "place": "Paris, France",
+     "dates": "Jul 2025 – Aug 2025",
+     "bullets": [
+      [
+       "Assessed 10 EU–UK law-enforcement and data-sharing initiatives for exposure to AI regulatory divergence; found 8 exposed, with biometric and passenger-data exchange most affected.",
+       "Analysed how EU–UK divergence on AI governance could affect security cooperation, finding 8 of 10 joint law-enforcement and data-sharing initiatives exposed to regulatory misalignment, with biometric and passenger-data exchange most affected."
+      ],
+      [
+       "Wrote a 12-page comparative brief on the EU AI Act and the UK’s non-statutory, pro-innovation framework, showing the UK lacks any comparable enforcement mechanism.",
+       "Authored a 12-page comparative brief evaluating the EU AI Act against the UK’s pro-innovation regulatory framework, focusing on differences in enforcement and regulatory architecture."
+      ],
+      [
+       "Built an Excel database of 40+ primary sources (European Commission acts, UK DSIT consultations) mapping how each defines “high-risk” AI.",
+       "Compiled 40+ European Commission acts and UK DSIT consultations into an Excel database comparing definitions of high-risk AI systems across the two frameworks."
+      ]
+     ]
+    },
+    {
+     "org": "Astaara Group",
+     "role": "Marine Cyber Risk Advisory Intern",
+     "place": "London, UK",
+     "dates": "Jun 2025",
+     "bullets": [
+      [
+       "Assessed emerging maritime cyber threats, including GPS spoofing, ransomware and supply-chain compromise, and built a sector threat matrix adopted by the advisory team.",
+       "Evaluated emerging maritime cyber threats, including GPS spoofing, ransomware and supply-chain compromise, and built a sector threat matrix adopted by the advisory team."
+      ],
+      [
+       "Benchmarked cyber-risk data from 20+ maritime and logistics operators against IMO cyber risk guidelines, feeding into the firm’s risk-scoring framework.",
+       "Benchmarked fleet, operational and risk data across 20+ maritime and logistics operators against IMO cyber-risk guidelines, identifying recurring sector vulnerabilities for the firm’s risk-scoring framework."
+      ],
+      [
+       "Translated technical cyber-risk findings into client-ready briefings, supporting the advisory team in communicating vulnerabilities and mitigation options to non-technical audiences."
+      ]
+     ]
+    },
+    {
+     "org": "GAIL’s Bakery",
+     "role": "Senior Team Member (full-time)",
+     "place": "London, UK",
+     "dates": "Sep 2022 – Sep 2023",
+     "bullets": [
+      [
+       "Led shifts at a high-volume site, allocating tasks across a 10-person team during peak hours.",
+       "Led shifts at a high-volume site, coordinating task allocation for a 10-person team during peak trading periods."
+      ],
+      [
+       "Trained and onboarded 6 new team members on routines, product preparation and service standards.",
+       "Trained and onboarded 6 new team members, guiding them through operational routines, product preparation and service standards."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Projects & Publications",
+   "reorder": true,
+   "items": [
+    {
+     "org": "UK Parliament Debate Analysis Tool",
+     "role": "Independent project | Python, Claude API, UK Parliament and TheyWorkForYou APIs",
+     "place": "",
+     "dates": "Jan 2026 – Present",
+     "bullets": [
+      [
+       "Built a Python pipeline ingesting 50,000+ Hansard speeches to track how sentiment on policy issues shifts across parties and MPs over time.",
+       "Built a Python RAG pipeline using UK Parliament and TheyWorkForYou APIs, processing 50,000+ Hansard speeches to analyse how parliamentary sentiment on policy issues changes across parties and MPs over time."
+      ],
+      [
+       "Automated thematic coding of debates with the Claude API, finding that affordability overtook supply as the dominant theme in 2,600 Commons housing speeches after 2021 (31% to 58%).",
+       "Designed an LLM evaluation framework with Anthropic’s Claude API; analysis of 2,600 Commons housing speeches found affordability increased from 31% to 58% of classified thematic references after 2021."
+      ]
+     ]
+    },
+    {
+     "org": "Bath Journal of Social Sciences",
+     "role": "“The 3% Trap: Fiscal Rules and the True Cost of UK Defence Expansion” | Policy article and fiscal analysis",
+     "place": "Bath, UK",
+     "dates": "Nov 2025",
+     "bullets": [
+      [
+       "Authored a policy article evaluating the fiscal viability of the UK’s 3%-of-GDP defence target against OBR headroom projections and NATO spending commitments."
+      ],
+      [
+       "Modelled the rise in UK defence spending from 2.5% to 3% of GDP in Excel, arguing the ~£15bn annual cost exceeded the £9.9bn fiscal headroom forecast at the March 2025 Spring Statement.",
+       "Used Excel to model the transition from 2.5% to 3% of GDP, estimating an annual financing requirement of ~£15bn against £9.9bn of Spring Statement headroom under the assumptions used."
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "label": "Technical",
+   "variants": [
+    "Python; Claude API and LLM-based text analysis; API integration and automated data collection (Python, JavaScript, Node.js); Excel (financial modelling).",
+    "Python; Excel; API integration & automated data collection; RAG; LLM evaluation; data analysis & visualisation"
+   ]
+  },
+  {
+   "label": "Research",
+   "variants": [
+    "Comparative policy and regulatory analysis; qualitative document analysis; policy briefs; cyber threat and risk assessment.",
+    "Policy & regulatory analysis; qualitative research; comparative analysis; policy briefing; client-facing writing"
+   ]
+  },
+  {
+   "label": "Languages",
+   "variants": [
+    "English and French (bilingual).",
+    "English (Native) | French (Native)"
+   ]
+  }
+ ]
+}
